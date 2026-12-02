@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Resume | Your Name</title>
+<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:wght@400;600&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header><div class="wrap">
+  <a class="logo" href="index.html">Your Name</a>
+  <button id="menuBtn" aria-label="Menu">&#9776;</button>
+  <nav>
+    <a href="index.html" >Home</a>
+    <a href="biodata.html" >Bio-data</a>
+    <a href="resume.html" class="active">Resume</a>
+    <button id="themeBtn" aria-label="Toggle dark mode">&#9680;</button>
+  </nav>
+</div></header>
+<main class="wrap fade">
+<section>
+  <h2>Resume</h2>
+  <p class="noprint" style="margin-bottom:18px"><button class="btn" id="printBtn">Print / save as PDF</button></p>
+  <div class="card">
+    <h3>Your Full Name</h3>
+    <p class="meta">you@example.com &bull; +91 98765 43210 &bull; City, State</p>
+    <p><strong>Objective:</strong> Motivated computer science student seeking an opportunity to apply web development skills in a growing organization.</p>
+  </div>
+  <div class="card">
+    <h3>Education</h3>
+    <p><strong>B.Tech in Computer Science</strong> &mdash; Your University<span class="meta"> &nbsp;2023 &ndash; 2027 &bull; CGPA 8.2</span></p>
+    <p><strong>Class XII</strong> &mdash; Your School<span class="meta"> &nbsp;2023 &bull; 88%</span></p>
+    <p><strong>Class X</strong> &mdash; Your School<span class="meta"> &nbsp;2021 &bull; 92%</span></p>
+  </div>
+  <div class="card">
+    <h3>Technical skills</h3>
+    <div class="bar"><span>HTML5 <b>90%</b></span><div class="track"><div class="fill" data-level="90"></div></div></div>
+    <div class="bar"><span>CSS3 <b>85%</b></span><div class="track"><div class="fill" data-level="85"></div></div></div>
+    <div class="bar"><span>JavaScript / jQuery <b>75%</b></span><div class="track"><div class="fill" data-level="75"></div></div></div>
+    <div class="bar"><span>PHP and MySQL <b>65%</b></span><div class="track"><div class="fill" data-level="65"></div></div></div>
+    <div class="bar"><span>Python <b>70%</b></span><div class="track"><div class="fill" data-level="70"></div></div></div>
+  </div>
+  <div class="card">
+    <h3>Projects</h3>
+    <p><strong>Online Registration Form</strong> &mdash; PHP web application that validates and displays submitted data.</p>
+    <p><strong>Personal Portfolio Website</strong> &mdash; Multi-page responsive site with dark mode and animated skill bars.</p>
+    <p><strong>Student Management System</strong> &mdash; CRUD application using PHP and MySQL.</p>
+  </div>
+  <div class="card">
+    <h3>Certifications and achievements</h3>
+    <ul class="plain">
+      <li>Web Development certification, (Platform name), 2025</li>
+      <li>Participated in college hackathon, 2025</li>
+    </ul>
+  </div>
+</section>
+</main>
+<footer>&copy; 2026 Your Name. Built with HTML, CSS, JavaScript and jQuery.</footer>
+<script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+<script>
+$(function () {
+  var s = null; try { s = localStorage.getItem('theme'); } catch (e) {}
+  if (s) $('html').attr('data-theme', s);
+  $('#themeBtn').on('click', function () {
+    var t = $('html').attr('data-theme') === 'dark' ? 'light' : 'dark';
+    $('html').attr('data-theme', t);
+    try { localStorage.setItem('theme', t); } catch (e) {}
+  });
+  $('#menuBtn').on('click', function () { $('nav').toggleClass('open'); });
+  $('.fade').addClass('in');
+  function bars() {
+    $('.fill').each(function () {
+      if ($(window).scrollTop() + $(window).height() > $(this).offset().top + 20)
+        $(this).css('width', $(this).data('level') + '%');
+    });
+  }
+  $(window).on('scroll load', bars); bars();
+  $('#printBtn').on('click', function () { window.print(); });
+  var $t = $('#typed');
+  if ($t.length) {
+    var words = ['Web Developer', 'Problem Solver', 'Lifelong Learner'], w = 0, c = 0, del = false;
+    (function tick() {
+      var word = words[w];
+      $t.text(word.substring(0, c));
+      if (!del && c === word.length) { del = true; return setTimeout(tick, 1200); }
+      if (del && c === 0) { del = false; w = (w + 1) % words.length; }
+      c += del ? -1 : 1;
+      setTimeout(tick, del ? 50 : 100);
+    })();
+  }
+});
+</script>
+</body>
+</html>
